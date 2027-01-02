@@ -1,10 +1,52 @@
 # Changelog
 
+## 7.0.22
+
+* Fixed error when Bukkit moves a player after they have disconnected.
+* Fixed poplar boats not being treated as vehicles for some flags.
+* Further improved caching to improve potential edge cases.
+* Replaced PlayerLoginEvent on Paper to prevent warnings. Requires recent Paper builds to function.
+* Fixed the `/wg report` command failing on Minecraft 26.4
+* Fixed an edge case with polygonal regions whose max edge sits on a chunk's first row.
+
+## 7.0.21
+
+* Improved protection checks for placing cushions.
+* Fixed straw beds not being treated as beds for certain flags.
+* Fixed cases where creepers could lose tracking of players who triggered them to explode.
+* Improved caching to ensure unloaded worlds are not kept around in memory longer than necessary.
+* Improved Folia detection to better detect Folia forks.
+* Fixed errors on Folia caused by complex cross-world block interactions.
+
+## 7.0.20
+
+* Require 26.3+.
+* Fixed poplar boats causing errors in some situations.
+* Support Paper's new EntityBreakEvent (used for cushion destruction) in protection.
+* Improved handling of buckets on waterlogged blocks when sneaking.
+* Fixed a Folia error caused by entity actions occurring across Folia region boundaries.
+* Improved command feedback when setting a state flag to "none".
+
+## 7.0.19
+
+* Require 26.2+.
+* Improved handling for TNT inside of sulfur cubes.
+* Improve performance of mob spawn prevention on Paper servers in some situations.
+* Improved handling of certain flags when `/wg flushstates` is run, or in certain login situations.
+
+## 7.0.18
+
+* Add lava-harden flag for cobblestone/stone/obsidian/basalt forming.
+* Replace PigZapEvent on Paper to avoid startup warnings.
+* Avoid unnecessary NPC checks to improve performance in some situations.
+* Filtered "multiple regions" messages in commands to only show regions that the player has permission to use the command on.
+* Fixed potential corruption that can occur in extreme region / slow hardware setups where it hasn't finished saving by the next save attempt.
+
 ## 7.0.17
 
-* Fix cocoa not being treated as a crop in relevant flags
-* Fix overlapping game mode flags sometimes not storing the expected previous game mode
-* Replace PaperLib functionality that doesn't behave as expected on MC 26.1+
+* Fix cocoa not being treated as a crop in relevant flags.
+* Fix overlapping game mode flags sometimes not storing the expected previous game mode.
+* Replace PaperLib functionality that doesn't behave as expected on MC 26.1+.
 
 ## 7.0.16
 
@@ -758,7 +800,7 @@ thvortex, Rutr, Glitchfinder, and DarthAndroid.
 * Vector flags can now be set to the current location with the value "here" and to a specific position with x,y,z.
 * Made /region info show the region you're in if you don't specify an id explicitly.
 * Prevent block ignition from lightning strikes if lightning is blocked in region. Fixes #1175
-* Correctly check both WEPIF and superperms in WorldGurdPlugin.broadcastNotification()
+* Correctly check both WEPIF and superperms in WorldGuardPlugin.broadcastNotification()
 * Destroy fire blocks when fire-spread is disallowed
 * Added a construct flag that can be used to restrict block placing/destroying in zones to certain roles.
 * Added FallingSand to list of intensive entities to be removed with /halt-activiy.
